@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Regal Plastic Surgery Centre — Consultation Intake</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ivory:#faf6f0;
+    --pine:#1e3a2b;
+    --pine-deep:#152a1f;
+    --ochre:#b08a4e;
+    --ink:#2b2620;
+    --ink-soft:#5c574d;
+    --hairline:#dcd4c6;
+    --rust:#a6462a;
+    --field-bg:#ffffff;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body.splash-active{overflow:hidden; height:100vh;}
+
+  body{
+    margin:0;
+    background:var(--ivory);
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  .page{
+    display:grid;
+    grid-template-columns:200px minmax(0,620px);
+    justify-content:center;
+    gap:56px;
+    max-width:960px;
+    margin:0 auto;
+    padding:64px 24px 100px;
+  }
+
+  header.masthead{
+    grid-column:1 / -1;
+    max-width:620px;
+    margin:0 auto 8px auto;
+    text-align:left;
+  }
+
+  .masthead .mark, .confirmation .mark{
+    display:flex;
+    align-items:center;
+    gap:8px;
+  }
+  .mark .brand-icon, .splash-mark .brand-icon{
+    flex-shrink:0;
+  }
+
+  .masthead .mark{
+    font-family:'Fraunces',serif;
+    font-size:15px;
+    letter-spacing:0.02em;
+    color:var(--pine);
+    margin-bottom:22px;
+  }
+
+  .masthead h1{
+    font-family:'Fraunces',serif;
+    font-weight:500;
+    font-size:clamp(28px,4vw,38px);
+    line-height:1.2;
+    margin:0 0 14px;
+    color:var(--pine-deep);
+  }
+
+  .masthead p{
+    font-size:15.5px;
+    line-height:1.6;
+    color:var(--ink-soft);
+    max-width:52ch;
+    margin:0;
+  }
+
+  /* section nav — reads like tabs on a patient chart */
+  nav.chart-tabs{
+    position:sticky;
+    top:64px;
+    align-self:start;
+    display:flex;
+    flex-direction:column;
+    gap:2px;
+  }
+
+  nav.chart-tabs a{
+    display:block;
+    padding:9px 0 9px 16px;
+    border-left:2px solid var(--hairline);
+    color:var(--ink-soft);
+    text-decoration:none;
+    font-size:13.5px;
+    line-height:1.4;
+    transition:border-color .15s ease, color .15s ease;
+  }
+
+  nav.chart-tabs a.active{
+    border-left-color:var(--ochre);
+    color:var(--pine-deep);
+    font-weight:500;
+  }
+
+  @media (max-width:760px){
+    .page{grid-template-columns:minmax(0,1fr); padding-top:40px;}
+    nav.chart-tabs{display:none;}
+  }
+
+  form{grid-column:2; display:flex; flex-direction:column; gap:0;}
+  @media (max-width:760px){ form{grid-column:1;} }
+
+  section.field-group{
+    padding:34px 0;
+    border-top:1px solid var(--hairline);
+  }
+  section.field-group:first-of-type{border-top:1px solid var(--hairline); margin-top:16px;}
+
+  section.field-group h2{
+    font-family:'Fraunces',serif;
+    font-weight:500;
+    font-size:19px;
+    color:var(--pine-deep);
+    margin:0 0 4px;
+  }
+
+  section.field-group .hint{
+    font-size:13.5px;
+    color:var(--ink-soft);
+    margin:0 0 22px;
+  }
+
+  .row{display:grid; grid-template-columns:1fr 1fr; gap:18px;}
+  @media (max-width:520px){ .row{grid-template-columns:1fr;} }
+
+  .field{margin-bottom:18px;}
+  .field:last-child{margin-bottom:0;}
+
+  label{
+    display:block;
+    font-size:13.5px;
+    font-weight:500;
+    color:var(--ink);
+    margin-bottom:7px;
+  }
+
+  label .optional{
+    color:var(--ink-soft);
+    font-weight:400;
+  }
+
+  input, textarea, select{
+    width:100%;
+    font-family:'Inter',sans-serif;
+    font-size:15px;
+    color:var(--ink);
+    background:var(--field-bg);
+    border:1px solid var(--hairline);
+    border-radius:3px;
+    padding:11px 13px;
+  }
+
+  input:focus, textarea:focus, select:focus{
+    outline:none;
+    border-color:var(--ochre);
+    box-shadow:0 0 0 3px rgba(176,138,78,0.18);
+    transform:translateY(-1px);
+  }
+
+  input, textarea, select{transition:border-color .15s ease, box-shadow .15s ease, transform .15s ease;}
+
+  textarea{resize:vertical; min-height:84px; line-height:1.5;}
+
+  .radio-row{display:flex; gap:10px; flex-wrap:wrap;}
+  .radio-row label{
+    display:flex; align-items:center; gap:7px;
+    font-weight:400;
+    border:1px solid var(--hairline);
+    border-radius:20px;
+    padding:8px 14px;
+    margin:0;
+    cursor:pointer;
+    font-size:14px;
+  }
+  .radio-row input{width:auto; accent-color:var(--pine);}
+  .radio-row label:has(input:checked){
+    border-color:var(--pine);
+    background:#eef2ec;
+    color:var(--pine-deep);
+  }
+
+  .footer-note{
+    font-size:13px;
+    color:var(--ink-soft);
+    line-height:1.6;
+    padding-top:28px;
+  }
+
+  .submit-row{
+    padding-top:30px;
+    display:flex;
+    align-items:center;
+    gap:16px;
+  }
+
+  button.submit{
+    font-family:'Inter',sans-serif;
+    font-weight:600;
+    font-size:15px;
+    color:var(--ivory);
+    background:var(--pine);
+    border:none;
+    border-radius:3px;
+    padding:13px 26px;
+    cursor:pointer;
+    transition:background .15s ease;
+  }
+  button.submit:hover{background:var(--pine-deep);}
+  button.submit:disabled{opacity:0.6; cursor:default;}
+
+  .form-error{
+    font-size:13.5px;
+    color:var(--rust);
+    display:none;
+  }
+
+  .confirmation{
+    grid-column:1 / -1;
+    max-width:560px;
+    margin:80px auto;
+    text-align:left;
+    display:none;
+  }
+  .confirmation .mark{
+    font-family:'Fraunces',serif;
+    font-size:15px;
+    color:var(--pine);
+    margin-bottom:22px;
+  }
+  .confirmation h1{
+    font-family:'Fraunces',serif;
+    font-weight:500;
+    font-size:30px;
+    color:var(--pine-deep);
+    margin:0 0 16px;
+  }
+  .confirmation p{
+    font-size:15.5px;
+    line-height:1.65;
+    color:var(--ink-soft);
+    max-width:48ch;
+  }
+
+  /* ---- motion ---- */
+
+  .masthead, nav.chart-tabs, form{ opacity:0; }
+
+  @media (prefers-reduced-motion: no-preference){
+    body.revealed .masthead{ animation: rise .7s cubic-bezier(.16,1,.3,1) .05s forwards; }
+    body.revealed nav.chart-tabs{ animation: rise .7s cubic-bezier(.16,1,.3,1) .16s forwards; }
+    body.revealed form{ animation: rise .7s cubic-bezier(.16,1,.3,1) .24s forwards; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .masthead, nav.chart-tabs, form{ opacity:1; }
+  }
+
+  @keyframes rise{
+    from{opacity:0; transform:translateY(14px);}
+    to{opacity:1; transform:translateY(0);}
+  }
+
+  /* ---- welcome splash ---- */
+
+  .splash{
+    position:fixed;
+    inset:0;
+    z-index:60;
+    background:var(--pine-deep);
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:24px;
+    overflow:hidden;
+    cursor:pointer;
+  }
+
+  .splash-glow{
+    position:absolute;
+    width:560px;
+    height:560px;
+    border-radius:50%;
+    background:radial-gradient(circle, rgba(176,138,78,0.32), transparent 68%);
+    filter:blur(6px);
+    pointer-events:none;
+  }
+
+  @media (prefers-reduced-motion: no-preference){
+    .splash-glow{ animation: breathe 4.5s ease-in-out infinite; }
+  }
+  @keyframes breathe{
+    0%,100%{ transform:scale(1); opacity:.7; }
+    50%{ transform:scale(1.16); opacity:1; }
+  }
+
+  .splash-inner{ position:relative; }
+
+  .splash-mark{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    font-family:'Fraunces',serif;
+    font-size:14px;
+    color:var(--ochre);
+    letter-spacing:.02em;
+    margin-bottom:26px;
+    opacity:0;
+  }
+
+  .splash-title{
+    font-family:'Fraunces',serif;
+    font-weight:500;
+    font-size:clamp(36px,6.5vw,58px);
+    color:var(--ivory);
+    margin:0 0 16px;
+    opacity:0;
+  }
+
+  .splash-tagline{
+    font-family:'Inter',sans-serif;
+    font-style:italic;
+    font-size:16.5px;
+    color:#d7cfbd;
+    margin:0;
+    opacity:0;
+  }
+
+  .splash-skip{
+    position:absolute;
+    bottom:38px;
+    left:50%;
+    transform:translateX(-50%);
+    background:none;
+    border:none;
+    color:#9fb09b;
+    font-family:'Inter',sans-serif;
+    font-size:12.5px;
+    letter-spacing:.02em;
+    cursor:pointer;
+    opacity:0;
+    padding:6px 10px;
+    transition:color .2s ease;
+  }
+  .splash-skip:hover{ color:var(--ivory); }
+
+  @media (prefers-reduced-motion: no-preference){
+    .splash-mark{ animation: splash-rise .6s cubic-bezier(.16,1,.3,1) .35s forwards; }
+    .splash-title{ animation: splash-rise .7s cubic-bezier(.16,1,.3,1) .55s forwards; }
+    .splash-tagline{ animation: splash-rise .7s cubic-bezier(.16,1,.3,1) .85s forwards; }
+    .splash-skip{ animation: fade-in .5s ease 1.7s forwards; }
+  }
+  @media (prefers-reduced-motion: reduce){
+    .splash-mark, .splash-title, .splash-tagline, .splash-skip{ opacity:1; }
+  }
+
+  @keyframes splash-rise{
+    from{opacity:0; transform:translateY(16px);}
+    to{opacity:1; transform:translateY(0);}
+  }
+  @keyframes fade-in{ to{ opacity:1; } }
+
+  .splash.leaving{
+    animation: splash-exit .6s cubic-bezier(.4,0,.2,1) forwards;
+    pointer-events:none;
+  }
+  @keyframes splash-exit{
+    to{ opacity:0; transform:scale(1.04); }
+  }
+
+  section.field-group{
+    opacity:0;
+    transform:translateY(10px);
+    transition:opacity .5s ease, transform .5s ease;
+  }
+  section.field-group.in-view{
+    opacity:1;
+    transform:translateY(0);
+  }
+
+  nav.chart-tabs{position:relative;}
+  nav.chart-tabs::before{
+    content:'';
+    position:absolute;
+    left:-1px;
+    width:2px;
+    height:0;
+    background:var(--ochre);
+    top:0;
+    border-radius:2px;
+    transition:top .35s cubic-bezier(.4,0,.2,1), height .35s cubic-bezier(.4,0,.2,1);
+  }
+
+  .radio-row label{transition:border-color .15s ease, background .15s ease, transform .12s ease;}
+  .radio-row label:active{transform:scale(.97);}
+
+  button.submit{
+    position:relative;
+    overflow:hidden;
+    transition:background .15s ease, transform .12s ease, width .3s ease, box-shadow .2s ease;
+  }
+  button.submit:hover:not(:disabled){transform:translateY(-1px); box-shadow:0 4px 14px rgba(21,42,31,0.22);}
+  button.submit:active:not(:disabled){transform:scale(.97);}
+
+  button.submit .btn-label,
+  button.submit .btn-check{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    transition:opacity .2s ease, transform .2s ease;
+  }
+  button.submit .btn-check{
+    position:absolute;
+    inset:0;
+    justify-content:center;
+    opacity:0;
+    transform:scale(.6);
+  }
+  button.submit.success .btn-label{opacity:0; transform:scale(.8);}
+  button.submit.success .btn-check{opacity:1; transform:scale(1);}
+  button.submit.success{background:var(--pine-deep);}
+
+  .btn-check svg{
+    stroke-dasharray:20;
+    stroke-dashoffset:20;
+  }
+  button.submit.success .btn-check svg{
+    animation:draw-check .35s ease-out .05s forwards;
+  }
+  @keyframes draw-check{
+    to{stroke-dashoffset:0;}
+  }
+
+  #formView.leaving{
+    animation:fade-out .35s ease forwards;
+  }
+  @keyframes fade-out{
+    to{opacity:0; transform:translateY(-8px);}
+  }
+
+  .confirmation.entering{
+    display:block;
+    animation:confirm-in .5s cubic-bezier(.16,1,.3,1) forwards;
+  }
+  @keyframes confirm-in{
+    from{opacity:0; transform:translateY(16px);}
+    to{opacity:1; transform:translateY(0);}
+  }
+
+  .confirmation .seal{
+    width:44px; height:44px;
+    border-radius:50%;
+    border:1.5px solid var(--pine);
+    display:flex; align-items:center; justify-content:center;
+    margin-bottom:22px;
+    animation:seal-pop .5s cubic-bezier(.34,1.56,.64,1) .3s backwards;
+  }
+  @keyframes seal-pop{
+    from{opacity:0; transform:scale(.5);}
+    to{opacity:1; transform:scale(1);}
+  }
+  .confirmation .seal svg{
+    stroke-dasharray:20;
+    stroke-dashoffset:20;
+    animation:draw-check .4s ease-out .55s forwards;
+  }
+
+  .preview-badge{
+    position:fixed;
+    bottom:18px;
+    right:18px;
+    background:var(--pine-deep);
+    color:var(--ivory);
+    font-size:12px;
+    letter-spacing:.01em;
+    padding:7px 12px;
+    border-radius:20px;
+    opacity:.9;
+    z-index:10;
+  }
+</style>
+</head>
+<body>
+<svg style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
+  <symbol id="regal-mark" viewBox="0 0 100 125"><path d="M 76.79,66.93 L 77.51,65.98 L 78.19,65.01 L 78.83,64.02 L 79.44,63.00 L 80.02,61.96 L 80.56,60.90 L 81.06,59.83 L 81.52,58.74 L 81.95,57.63 L 82.34,56.51 L 82.68,55.37 L 82.99,54.23 L 83.26,53.07 L 83.48,51.90 L 83.67,50.73 L 83.81,49.55 L 83.92,48.37 L 83.98,47.19 L 84.00,46.00 L 83.98,44.81 L 83.92,43.63 L 83.81,42.45 L 83.67,41.27 L 83.48,40.10 L 83.26,38.93 L 82.99,37.77 L 82.68,36.63 L 82.34,35.49 L 81.95,34.37 L 81.52,33.26 L 81.06,32.17 L 80.56,31.10 L 80.02,30.04 L 79.44,29.00 L 78.83,27.98 L 78.19,26.99 L 77.51,26.02 L 76.79,25.07 L 76.05,24.15 L 75.27,23.25 L 74.46,22.38 L 73.62,21.54 L 72.75,20.73 L 71.85,19.95 L 70.93,19.21 L 69.98,18.49 L 69.01,17.81 L 68.02,17.17 L 67.00,16.56 L 65.96,15.98 L 64.90,15.44 L 63.83,14.94 L 62.74,14.48 L 61.63,14.05 L 60.51,13.66 L 59.37,13.32 L 58.23,13.01 L 57.07,12.74 L 55.90,12.52 L 54.73,12.33 L 53.55,12.19 L 52.37,12.08 L 51.19,12.02 L 50.00,12.00 L 48.81,12.02 L 47.63,12.08 L 46.45,12.19 L 45.27,12.33 L 44.10,12.52 L 42.93,12.74 L 41.77,13.01 L 40.63,13.32 L 39.49,13.66 L 38.37,14.05 L 37.26,14.48 L 36.17,14.94 L 35.10,15.44 L 34.04,15.98 L 33.00,16.56 L 31.98,17.17 L 30.99,17.81 L 30.02,18.49 L 29.07,19.21 L 28.15,19.95 L 27.25,20.73 L 26.38,21.54 L 25.54,22.38 L 24.73,23.25 L 23.95,24.15 L 23.21,25.07 L 22.49,26.02 L 21.81,26.99 L 21.17,27.98 L 20.56,29.00 L 19.98,30.04 L 19.44,31.10 L 18.94,32.17 L 18.48,33.26 L 18.05,34.37 L 17.66,35.49 L 17.36,36.64 L 17.35,37.86 L 17.66,39.13 L 18.25,40.40 L 19.07,41.65 L 20.11,42.86 L 21.30,43.99 L 22.61,45.04 L 24.00,46.00 L 25.42,46.86 L 26.83,47.62 L 28.18,48.29 L 29.43,48.89 L 30.54,49.43 L 31.48,49.94 L 32.19,50.44 L 32.66,50.97 L 32.84,51.57 L 32.76,52.28 L 32.44,53.09 L 31.95,54.04 L 31.33,55.10 L 30.63,56.30 L 29.88,57.61 L 29.14,59.03 L 28.45,60.54 L 27.83,62.11 L 27.33,63.71 L 26.97,65.32 L 26.79,66.90 L 26.81,68.40 L 27.03,69.78 L 27.48,71.01 L 28.17,72.01 L 29.07,72.79 L 30.02,73.51 L 30.99,74.19 L 31.98,74.83 L 33.00,75.44 L 34.04,76.02 L 35.10,76.56 L 36.17,77.06 L 37.26,77.52 L 38.37,77.95 L 39.49,78.34 L 40.63,78.68 L 41.77,78.99 L 42.93,79.26 L 44.10,79.48 L 45.27,79.67 L 46.45,79.81 L 47.63,79.92 L 48.81,79.98 L 50.00,80.00 L 51.19,79.98 L 52.37,79.92 L 53.55,79.81 L 54.73,79.67 L 55.90,79.48 L 57.07,79.26 L 58.23,78.99 L 59.37,78.68 L 60.51,78.34 L 61.63,77.95 L 62.74,77.52 L 63.83,77.06 L 64.90,76.56 L 65.96,76.02 L 67.00,75.44 L 68.02,74.83 L 69.01,74.19 L 69.98,73.51 L 70.93,72.79 L 71.85,72.05 L 72.75,71.27 L 73.62,70.46 L 74.46,69.62 L 75.27,68.75 L 76.05,67.85 L 76.79,66.93 L 77.51,65.98 L 78.19,65.01 L 78.83,64.02 L 79.44,63.00 L 80.02,61.96 L 80.56,60.90 L 81.06,59.83 L 81.52,58.74 L 81.95,57.63 L 82.34,56.51 L 82.68,55.37 L 82.99,54.23 L 83.26,53.07 L 83.48,51.90 L 83.67,50.73 L 83.81,49.55 L 83.92,48.37 L 83.98,47.19 L 84.00,46.00 L 83.98,44.81 L 32.79,51.26 L 32.79,51.26 L 67.99,45.37 L 68.00,46.00 L 67.99,46.63 L 67.96,47.26 L 67.90,47.88 L 67.82,48.51 L 67.73,49.13 L 67.61,49.74 L 67.47,50.35 L 67.30,50.96 L 67.12,51.56 L 66.91,52.16 L 66.69,52.74 L 66.44,53.32 L 66.18,53.89 L 65.89,54.45 L 65.59,55.00 L 65.26,55.54 L 64.92,56.07 L 64.56,56.58 L 64.18,57.08 L 63.79,57.57 L 63.38,58.04 L 62.95,58.50 L 62.50,58.95 L 62.04,59.38 L 61.57,59.79 L 61.08,60.18 L 60.58,60.56 L 60.07,60.92 L 59.54,61.26 L 59.00,61.59 L 58.45,61.89 L 57.89,62.18 L 57.32,62.44 L 56.74,62.69 L 56.16,62.91 L 55.56,63.12 L 54.96,63.30 L 54.35,63.47 L 53.74,63.61 L 53.13,63.73 L 52.51,63.82 L 51.88,63.90 L 51.26,63.96 L 50.63,63.99 L 50.00,64.00 L 49.37,63.99 L 48.74,63.96 L 48.12,63.90 L 47.49,63.82 L 46.87,63.73 L 46.26,63.61 L 45.65,63.47 L 45.04,63.30 L 44.44,63.12 L 43.84,62.91 L 43.26,62.69 L 42.68,62.44 L 42.11,62.18 L 41.55,61.89 L 41.00,61.59 L 40.46,61.26 L 39.93,60.92 L 39.42,60.56 L 38.92,60.18 L 38.43,59.79 L 37.96,59.38 L 37.50,58.95 L 37.05,58.50 L 36.62,58.04 L 36.21,57.57 L 35.82,57.08 L 35.44,56.58 L 35.08,56.07 L 34.74,55.54 L 34.41,55.00 L 34.11,54.45 L 33.82,53.89 L 33.56,53.32 L 33.31,52.74 L 33.09,52.16 L 32.88,51.56 L 32.70,50.96 L 32.53,50.35 L 32.39,49.74 L 32.27,49.13 L 32.18,48.51 L 32.10,47.88 L 32.04,47.26 L 32.01,46.63 L 32.00,46.00 L 32.01,45.37 L 32.04,44.74 L 32.10,44.12 L 32.18,43.49 L 32.27,42.87 L 32.39,42.26 L 32.53,41.65 L 32.70,41.04 L 32.88,40.44 L 33.09,39.84 L 33.31,39.26 L 33.56,38.68 L 33.82,38.11 L 34.11,37.55 L 34.41,37.00 L 34.74,36.46 L 35.08,35.93 L 35.44,35.42 L 35.82,34.92 L 36.21,34.43 L 36.62,33.96 L 37.05,33.50 L 37.50,33.05 L 37.96,32.62 L 38.43,32.21 L 38.92,31.82 L 39.42,31.44 L 39.93,31.08 L 40.46,30.74 L 41.00,30.41 L 41.55,30.11 L 42.11,29.82 L 42.68,29.56 L 43.26,29.31 L 43.84,29.09 L 44.44,28.88 L 45.04,28.70 L 45.65,28.53 L 46.26,28.39 L 46.87,28.27 L 47.49,28.18 L 48.12,28.10 L 48.74,28.04 L 49.37,28.01 L 50.00,28.00 L 50.63,28.01 L 51.26,28.04 L 51.88,28.10 L 52.51,28.18 L 53.13,28.27 L 53.74,28.39 L 54.35,28.53 L 54.96,28.70 L 55.56,28.88 L 56.16,29.09 L 56.74,29.31 L 57.32,29.56 L 57.89,29.82 L 58.45,30.11 L 59.00,30.41 L 59.54,30.74 L 60.07,31.08 L 60.58,31.44 L 61.08,31.82 L 61.57,32.21 L 62.04,32.62 L 62.50,33.05 L 62.95,33.50 L 63.38,33.96 L 63.79,34.43 L 64.18,34.92 L 64.56,35.42 L 64.92,35.93 L 65.26,36.46 L 65.59,37.00 L 65.89,37.55 L 66.18,38.11 L 66.44,38.68 L 66.69,39.26 L 66.91,39.84 L 67.12,40.44 L 67.30,41.04 L 67.47,41.65 L 67.61,42.26 L 67.73,42.87 L 67.82,43.49 L 67.90,44.12 L 67.96,44.74 L 67.99,45.37 L 68.00,46.00 L 67.99,46.63 L 67.96,47.26 L 67.90,47.88 L 67.82,48.51 L 67.73,49.13 L 67.61,49.74 L 67.47,50.35 L 67.30,50.96 L 67.12,51.56 L 66.91,52.16 L 66.69,52.74 L 66.44,53.32 L 66.18,53.89 L 65.89,54.45 L 65.59,55.00 L 65.26,55.54 L 64.92,56.07 L 64.56,56.58 L 64.18,57.08 Z" fill="#0475BB"/>
+<path d="M 62.58,63.22 L 62.71,64.01 L 62.86,64.75 L 63.04,65.51 L 63.23,66.29 L 63.44,67.10 L 63.67,67.93 L 63.89,68.79 L 64.12,69.66 L 64.34,70.53 L 64.55,71.40 L 64.75,72.24 L 64.92,73.06 L 65.08,73.83 L 65.20,74.53 L 65.30,75.14 L 65.39,75.65 L 65.46,76.03 L 65.54,76.25 L 65.60,76.48 L 65.59,76.86 L 65.49,77.34 L 65.31,77.91 L 65.06,78.56 L 64.73,79.27 L 64.35,80.02 L 63.92,80.82 L 63.44,81.65 L 62.95,82.52 L 62.43,83.42 L 61.91,84.34 L 61.39,85.31 L 60.89,86.32 L 60.41,87.38 L 59.99,88.52 L 59.63,89.75 L 59.44,90.84 L 59.37,91.72 L 59.34,92.58 L 59.36,93.43 L 59.41,94.27 L 59.51,95.10 L 59.65,95.91 L 59.84,96.70 L 60.07,97.46 L 60.35,98.19 L 60.66,98.90 L 61.01,99.58 L 61.39,100.22 L 61.80,100.84 L 62.24,101.44 L 62.70,102.01 L 63.18,102.57 L 63.68,103.11 L 64.24,103.70 L 64.86,104.30 L 65.52,104.89 L 66.21,105.45 L 66.94,106.00 L 67.70,106.54 L 68.48,107.07 L 69.29,107.60 L 70.11,108.12 L 70.94,108.63 L 71.77,109.13 L 72.61,109.62 L 73.44,110.11 L 74.26,110.57 L 75.07,111.03 L 75.85,111.47 L 76.60,111.89 L 77.32,112.30 L 78.01,112.68 L 78.69,113.07 L 79.37,113.44 L 80.07,113.81 L 80.76,114.17 L 81.45,114.52 L 82.14,114.86 L 82.82,115.19 L 83.48,115.52 L 84.13,115.83 L 84.75,116.13 L 85.35,116.41 L 85.92,116.69 L 86.46,116.95 L 86.95,117.19 L 87.41,117.42 L 87.82,117.64 L 88.18,117.83 L 88.49,118.01 L 88.49,118.01 L 88.18,117.83 L 87.83,117.62 L 87.44,117.38 L 87.00,117.11 L 86.53,116.82 L 86.02,116.51 L 85.48,116.17 L 84.93,115.82 L 84.35,115.44 L 83.75,115.04 L 83.15,114.62 L 82.54,114.19 L 81.92,113.74 L 81.31,113.28 L 80.71,112.81 L 80.11,112.32 L 79.53,111.83 L 78.97,111.33 L 78.39,110.81 L 77.78,110.25 L 77.13,109.67 L 76.46,109.08 L 75.78,108.46 L 75.09,107.84 L 74.40,107.19 L 73.71,106.54 L 73.04,105.89 L 72.39,105.23 L 71.76,104.56 L 71.16,103.91 L 70.61,103.25 L 70.10,102.61 L 69.65,101.99 L 69.27,101.40 L 68.96,100.83 L 68.74,100.32 L 68.55,99.80 L 68.37,99.27 L 68.22,98.76 L 68.12,98.29 L 68.06,97.84 L 68.03,97.42 L 68.03,97.03 L 68.07,96.66 L 68.13,96.32 L 68.21,95.99 L 68.31,95.68 L 68.43,95.37 L 68.57,95.05 L 68.73,94.72 L 68.90,94.38 L 69.09,94.01 L 69.30,93.61 L 69.54,93.17 L 69.77,92.92 L 70.00,92.76 L 70.30,92.48 L 70.68,92.09 L 71.14,91.62 L 71.66,91.08 L 72.24,90.48 L 72.87,89.82 L 73.53,89.11 L 74.22,88.35 L 74.93,87.54 L 75.65,86.67 L 76.37,85.75 L 77.07,84.75 L 77.74,83.67 L 78.38,82.49 L 78.95,81.20 L 79.44,79.77 L 79.79,78.26 L 80.00,76.80 L 80.12,75.40 L 80.15,74.03 L 80.13,72.70 L 80.05,71.40 L 79.94,70.14 L 79.80,68.91 L 79.64,67.73 L 79.46,66.60 L 79.27,65.53 L 79.09,64.52 L 78.91,63.60 L 78.75,62.76 L 78.60,62.03 L 78.49,61.43 L 78.42,61.00 L 78.40,60.79 Z" fill="#0475BB"/>
+<circle cx="46.90" cy="97.38" r="5.2" fill="#0475BB"/>
+<g>
+  <rect x="42" y="27" width="16" height="38" rx="3" fill="#A9CD45"/>
+  <rect x="31" y="38" width="38" height="16" rx="3" fill="#A9CD45"/>
+</g></symbol>
+</svg>
+
+
+<div class="splash" id="splash">
+  <div class="splash-glow" aria-hidden="true"></div>
+  <div class="splash-inner">
+    <div class="splash-mark"><svg class="brand-icon" viewBox="0 0 100 125" width="18" height="22"><use href="#regal-mark"/></svg><span>Regal Plastic Surgery Centre</span></div>
+    <h1 class="splash-title">Welcome to Regal</h1>
+    <p class="splash-tagline">Here for the change you're picturing.</p>
+  </div>
+  <button class="splash-skip" id="splashSkip" type="button">Tap to continue</button>
+</div>
+
+<div class="page" id="formView">
+  <header class="masthead">
+    <div class="mark"><svg class="brand-icon" viewBox="0 0 100 125" width="18" height="22"><use href="#regal-mark"/></svg><span>Regal Plastic Surgery Centre</span></div>
+    <h1>Before your consultation, tell us a little about you</h1>
+    <p>This takes about five minutes. Everything you share here goes straight to your care team ahead of your visit, so we can make the best use of your time together.</p>
+  </header>
+
+  <nav class="chart-tabs" id="chartTabs">
+    <a href="#section-about" class="active">Your details</a>
+    <a href="#section-consult">Your procedure</a>
+  </nav>
+
+  <form id="intakeForm" novalidate>
+
+    <section class="field-group" id="section-about">
+      <h2>Your details</h2>
+      <p class="hint">So we can confirm it's you when you arrive.</p>
+      <div class="row">
+        <div class="field">
+          <label for="fullName">Name</label>
+          <input type="text" id="fullName" name="fullName" required autocomplete="name">
+        </div>
+        <div class="field">
+          <label>Sex</label>
+          <div class="radio-row">
+            <label><input type="radio" name="sex" value="Female" checked> Female</label>
+            <label><input type="radio" name="sex" value="Male"> Male</label>
+          </div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="field">
+          <label for="age">Age</label>
+          <input type="number" id="age" name="age" min="0" max="120" inputmode="numeric">
+        </div>
+        <div class="field">
+          <label for="weight">Weight <span class="optional">(kg)</span></label>
+          <input type="number" id="weight" name="weight" min="0" step="0.1" inputmode="decimal">
+        </div>
+      </div>
+      <div class="field">
+        <label for="address">Address</label>
+        <input type="text" id="address" name="address" autocomplete="street-address">
+      </div>
+      <div class="row">
+        <div class="field">
+          <label for="phone">Phone number</label>
+          <input type="tel" id="phone" name="phone" required autocomplete="tel">
+        </div>
+        <div class="field">
+          <label for="email">Email <span class="optional">(optional)</span></label>
+          <input type="email" id="email" name="email" autocomplete="email">
+        </div>
+      </div>
+    </section>
+
+    <section class="field-group" id="section-consult">
+      <h2>Your procedure</h2>
+      <p class="hint">What brings you in, and when you're hoping to have it done.</p>
+      <div class="field">
+        <label for="procedure">Procedure interested in</label>
+        <input type="text" id="procedure" name="procedure" placeholder="e.g. rhinoplasty, liposuction, consultation only">
+      </div>
+      <div class="field">
+        <label for="timeline">Timeline for procedure</label>
+        <select id="timeline" name="timeline">
+          <option value="">Select one</option>
+          <option value="As soon as possible">As soon as possible</option>
+          <option value="Within 1 month">Within 1 month</option>
+          <option value="1–3 months">1–3 months</option>
+          <option value="3–6 months">3–6 months</option>
+          <option value="Still deciding / exploring">Still deciding / exploring</option>
+        </select>
+      </div>
+    </section>
+
+    <div class="submit-row">
+      <button type="submit" class="submit" id="submitBtn">
+        <span class="btn-label">Submit intake form</span>
+        <span class="btn-check">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8.5L6.5 12L13 4.5" stroke="var(--ivory)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+      </button>
+      <span class="form-error" id="formError">Please add your name and phone number before submitting.</span>
+    </div>
+    <p class="footer-note">Your information is sent directly to Regal Plastic Surgery Centre and used only to prepare for your consultation.</p>
+  </form>
+</div>
+
+<div class="confirmation" id="confirmationView">
+  <div class="seal">
+    <svg width="18" height="18" viewBox="0 0 16 16" fill="none"><path d="M3 8.5L6.5 12L13 4.5" stroke="var(--pine)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </div>
+  <div class="mark"><svg class="brand-icon" viewBox="0 0 100 125" width="18" height="22"><use href="#regal-mark"/></svg><span>Regal Plastic Surgery Centre</span></div>
+  <h1>Thank you — we've received it</h1>
+  <p>Your details have been sent to your care team. We'll see you at your consultation. If anything changes before then, just call the centre and let us know.</p>
+</div>
+
+
+
+<script>
+  // --- welcome splash ---
+  const splash = document.getElementById('splash');
+  const splashSkip = document.getElementById('splashSkip');
+  let splashDismissed = false;
+
+  function dismissSplash() {
+    if (splashDismissed) return;
+    splashDismissed = true;
+    splash.classList.add('leaving');
+    document.body.classList.remove('splash-active');
+    document.body.classList.add('revealed');
+    setTimeout(() => { splash.hidden = true; }, 620);
+  }
+
+  document.body.classList.add('splash-active');
+  splash.addEventListener('click', dismissSplash);
+  splashSkip.addEventListener('click', (e) => { e.stopPropagation(); dismissSplash(); });
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ' || e.key === 'Escape') dismissSplash();
+  });
+  setTimeout(dismissSplash, 2600);
+
+  const form = document.getElementById('intakeForm');
+  const submitBtn = document.getElementById('submitBtn');
+  const formError = document.getElementById('formError');
+  const formView = document.getElementById('formView');
+  const confirmationView = document.getElementById('confirmationView');
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const data = Object.fromEntries(new FormData(form).entries());
+
+    if (!data.fullName || !data.fullName.trim() || !data.phone || !data.phone.trim()) {
+      formError.style.display = 'inline';
+      return;
+    }
+    formError.style.display = 'none';
+    submitBtn.disabled = true;
+
+    // Simulated network delay — this preview has no live server behind it.
+    setTimeout(() => {
+      submitBtn.classList.add('success');
+      setTimeout(() => {
+        formView.classList.add('leaving');
+        setTimeout(() => {
+          formView.style.display = 'none';
+          confirmationView.classList.add('entering');
+          window.scrollTo(0, 0);
+        }, 320);
+      }, 500);
+    }, 550);
+  });
+
+  // scroll-spy for the chart tabs, with a sliding indicator bar
+  const sections = [...document.querySelectorAll('section.field-group')];
+  const tabs = [...document.querySelectorAll('#chartTabs a')];
+  const nav = document.getElementById('chartTabs');
+
+  function moveIndicator(activeTab) {
+    if (!activeTab) return;
+    nav.style.setProperty('--ind-top', activeTab.offsetTop + 'px');
+    nav.style.setProperty('--ind-height', activeTab.offsetHeight + 'px');
+    nav.querySelector('style#ind-style')?.remove();
+    const style = document.createElement('style');
+    style.id = 'ind-style';
+    style.textContent = `nav.chart-tabs::before{top:${activeTab.offsetTop}px; height:${activeTab.offsetHeight}px;}`;
+    nav.appendChild(style);
+  }
+
+  const tabObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        const id = entry.target.id;
+        const activeTab = tabs.find((t) => t.getAttribute('href') === '#' + id);
+        tabs.forEach((t) => t.classList.toggle('active', t === activeTab));
+        moveIndicator(activeTab);
+      }
+    });
+  }, { rootMargin: '-20% 0px -70% 0px', threshold: 0 });
+  sections.forEach((s) => tabObserver.observe(s));
+
+  // reveal each section once, as it enters view
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in-view');
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, { rootMargin: '0px 0px -10% 0px', threshold: 0.1 });
+  sections.forEach((s) => revealObserver.observe(s));
+
+  window.addEventListener('load', () => moveIndicator(tabs[0]));
+</script>
+
+</body>
+</html>

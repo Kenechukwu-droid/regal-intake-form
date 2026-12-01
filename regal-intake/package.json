@@ -1,0 +1,13 @@
+{
+  "name": "regal-patient-intake",
+  "version": "1.0.0",
+  "description": "Pre-consultation patient intake form for Regal Plastic Surgery Centre. Submissions are saved as rows in an Excel workbook.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "exceljs": "^4.4.0"
+  }
+}
