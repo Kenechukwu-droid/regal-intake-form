@@ -117,7 +117,9 @@ app.post('/submit', (req, res) => {
 
   queueWrite(async () => {
     const { workbook, sheet } = await getOrCreateWorkbook();
-    sheet.addRow(row);
+    // Add as an array in COLUMNS order: column keys aren't stored in the .xlsx, so adding an
+    // object would write a blank row once the workbook has been reopened from disk.
+    sheet.addRow(COLUMNS.map((c) => row[c.key]));
     await workbook.xlsx.writeFile(WORKBOOK_PATH);
     const totalEntries = sheet.rowCount - 1;
     // Email inside the queue so the attachment is exactly the workbook just saved.

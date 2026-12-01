@@ -1,0 +1,5 @@
+node_modules/
+# Patient data: never commit
+data/
+*.xlsx
+.env
