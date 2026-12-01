@@ -531,6 +531,7 @@
 
   <nav class="chart-tabs" id="chartTabs">
     <a href="#section-about" class="active">Your details</a>
+    <a href="#section-emergency">Emergency contact</a>
     <a href="#section-consult">Your procedure</a>
   </nav>
 
@@ -539,62 +540,128 @@
     <section class="field-group" id="section-about">
       <h2>Your details</h2>
       <p class="hint">So we can confirm it's you when you arrive.</p>
+      <div class="field">
+        <label for="fullName">Full name</label>
+        <input type="text" id="fullName" name="fullName" required autocomplete="name">
+      </div>
       <div class="row">
         <div class="field">
-          <label for="fullName">Name</label>
-          <input type="text" id="fullName" name="fullName" required autocomplete="name">
+          <label for="dob">Date of birth</label>
+          <input type="date" id="dob" name="dob" required autocomplete="bday">
         </div>
         <div class="field">
-          <label>Sex</label>
-          <div class="radio-row">
-            <label><input type="radio" name="sex" value="Female" checked> Female</label>
-            <label><input type="radio" name="sex" value="Male"> Male</label>
-          </div>
+          <label for="sex">Sex</label>
+          <select id="sex" name="sex" required>
+            <option value="">Choose...</option>
+            <option value="Female">Female</option>
+            <option value="Male">Male</option>
+          </select>
         </div>
       </div>
       <div class="row">
         <div class="field">
-          <label for="age">Age</label>
-          <input type="number" id="age" name="age" min="0" max="120" inputmode="numeric">
+          <label for="phone">Phone</label>
+          <input type="tel" id="phone" name="phone" required autocomplete="tel" placeholder="0803 555 0142">
         </div>
         <div class="field">
-          <label for="weight">Weight <span class="optional">(kg)</span></label>
-          <input type="number" id="weight" name="weight" min="0" step="0.1" inputmode="decimal">
+          <label for="otherPhone">Other phone <span class="optional">(optional)</span></label>
+          <input type="tel" id="otherPhone" name="otherPhone">
+        </div>
+      </div>
+      <div class="row">
+        <div class="field">
+          <label for="email">Email <span class="optional">(optional)</span></label>
+          <input type="email" id="email" name="email" autocomplete="email">
+        </div>
+        <div class="field">
+          <label for="videoCall">Skype / video-call name <span class="optional">(optional)</span></label>
+          <input type="text" id="videoCall" name="videoCall">
         </div>
       </div>
       <div class="field">
-        <label for="address">Address</label>
+        <label for="address">Address <span class="optional">(optional)</span></label>
         <input type="text" id="address" name="address" autocomplete="street-address">
       </div>
       <div class="row">
         <div class="field">
-          <label for="phone">Phone number</label>
-          <input type="tel" id="phone" name="phone" required autocomplete="tel">
+          <label for="occupation">Occupation <span class="optional">(optional)</span></label>
+          <input type="text" id="occupation" name="occupation">
         </div>
         <div class="field">
-          <label for="email">Email <span class="optional">(optional)</span></label>
-          <input type="email" id="email" name="email" autocomplete="email">
+          <label for="maritalStatus">Marital status <span class="optional">(optional)</span></label>
+          <select id="maritalStatus" name="maritalStatus">
+            <option value="">Not recorded</option>
+            <option value="Single">Single</option>
+            <option value="Married">Married</option>
+            <option value="Divorced">Divorced</option>
+            <option value="Separated">Separated</option>
+            <option value="Widowed">Widowed</option>
+          </select>
+        </div>
+      </div>
+      <div class="row">
+        <div class="field">
+          <label for="race">Race <span class="optional">(optional)</span></label>
+          <input type="text" id="race" name="race">
+        </div>
+        <div class="field">
+          <label for="heardAbout">How did you hear about us? <span class="optional">(optional)</span></label>
+          <select id="heardAbout" name="heardAbout">
+            <option value="">Not recorded</option>
+            <option value="Instagram">Instagram</option>
+            <option value="Facebook">Facebook</option>
+            <option value="TikTok">TikTok</option>
+            <option value="Google search">Google search</option>
+            <option value="Website">Website</option>
+            <option value="Friend or family">Friend or family</option>
+            <option value="Referred by a doctor">Referred by a doctor</option>
+            <option value="Former patient">Former patient</option>
+            <option value="Walk-in">Walk-in</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <section class="field-group" id="section-emergency">
+      <h2>Emergency contact <span class="optional">(optional)</span></h2>
+      <p class="hint">Someone we can reach if we can't reach you.</p>
+      <div class="row">
+        <div class="field">
+          <label for="emergencyName">Name</label>
+          <input type="text" id="emergencyName" name="emergencyName">
+        </div>
+        <div class="field">
+          <label for="emergencyRelation">Relation</label>
+          <input type="text" id="emergencyRelation" name="emergencyRelation" placeholder="Husband, sister...">
+        </div>
+      </div>
+      <div class="row">
+        <div class="field">
+          <label for="emergencyPhone">Phone</label>
+          <input type="tel" id="emergencyPhone" name="emergencyPhone">
+        </div>
+        <div class="field">
+          <label for="emergencyAddress">Address <span class="optional">(optional)</span></label>
+          <input type="text" id="emergencyAddress" name="emergencyAddress">
         </div>
       </div>
     </section>
 
     <section class="field-group" id="section-consult">
       <h2>Your procedure</h2>
-      <p class="hint">What brings you in, and when you're hoping to have it done.</p>
-      <div class="field">
-        <label for="procedure">Procedure interested in</label>
-        <input type="text" id="procedure" name="procedure" placeholder="e.g. rhinoplasty, liposuction, consultation only">
-      </div>
-      <div class="field">
-        <label for="timeline">Timeline for procedure</label>
-        <select id="timeline" name="timeline">
-          <option value="">Select one</option>
-          <option value="As soon as possible">As soon as possible</option>
-          <option value="Within 1 month">Within 1 month</option>
-          <option value="1–3 months">1–3 months</option>
-          <option value="3–6 months">3–6 months</option>
-          <option value="Still deciding / exploring">Still deciding / exploring</option>
-        </select>
+      <p class="hint">What brings you in.</p>
+      <div class="row">
+        <div class="field">
+          <label for="procedure">Procedure of interest <span class="optional">(optional)</span></label>
+          <input type="text" id="procedure" name="procedure" placeholder="e.g. rhinoplasty, liposuction">
+        </div>
+        <div class="field">
+          <label for="surgeon">Surgeon <span class="optional">(optional)</span></label>
+          <select id="surgeon" name="surgeon">
+            <option value="">Not decided yet</option>
+          </select>
+        </div>
       </div>
     </section>
 
@@ -605,7 +672,7 @@
           <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8.5L6.5 12L13 4.5" stroke="var(--ivory)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </span>
       </button>
-      <span class="form-error" id="formError">Please add your name and phone number before submitting.</span>
+      <span class="form-error" id="formError">Please add your full name, date of birth, sex and phone number before submitting.</span>
     </div>
     <p class="footer-note">Your information is sent directly to Regal Plastic Surgery Centre and used only to prepare for your consultation.</p>
   </form>
@@ -655,7 +722,8 @@
     e.preventDefault();
     const data = Object.fromEntries(new FormData(form).entries());
 
-    if (!data.fullName || !data.fullName.trim() || !data.phone || !data.phone.trim()) {
+    if (['fullName', 'dob', 'sex', 'phone'].some((k) => !data[k] || !data[k].trim())) {
+      formError.textContent = 'Please add your full name, date of birth, sex and phone number before submitting.';
       formError.style.display = 'inline';
       return;
     }

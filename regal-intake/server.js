@@ -53,16 +53,25 @@ async function sendSubmissionEmail(row, totalEntries) {
 
 // Column order = the single source of truth for the sheet shape.
 const COLUMNS = [
-  { header: 'Submitted', key: 'submittedAt', width: 20 },
-  { header: 'Name', key: 'fullName', width: 24 },
-  { header: 'Sex', key: 'sex', width: 12 },
-  { header: 'Age', key: 'age', width: 8 },
-  { header: 'Weight', key: 'weight', width: 12 },
-  { header: 'Address', key: 'address', width: 34 },
-  { header: 'Phone Number', key: 'phone', width: 16 },
+  { header: 'Submitted', key: 'submittedAt', width: 18 },
+  { header: 'Full Name', key: 'fullName', width: 24 },
+  { header: 'Date of Birth', key: 'dob', width: 14 },
+  { header: 'Sex', key: 'sex', width: 9 },
+  { header: 'Phone', key: 'phone', width: 16 },
+  { header: 'Other Phone', key: 'otherPhone', width: 16 },
   { header: 'Email', key: 'email', width: 26 },
-  { header: 'Procedure Interested In', key: 'procedure', width: 26 },
-  { header: 'Timeline for Procedure', key: 'timeline', width: 22 },
+  { header: 'Skype / Video-call Name', key: 'videoCall', width: 22 },
+  { header: 'Address', key: 'address', width: 34 },
+  { header: 'Occupation', key: 'occupation', width: 18 },
+  { header: 'Marital Status', key: 'maritalStatus', width: 14 },
+  { header: 'Race', key: 'race', width: 12 },
+  { header: 'How They Heard About Us', key: 'heardAbout', width: 22 },
+  { header: 'Emergency Contact Name', key: 'emergencyName', width: 24 },
+  { header: 'Emergency Contact Relation', key: 'emergencyRelation', width: 16 },
+  { header: 'Emergency Contact Phone', key: 'emergencyPhone', width: 16 },
+  { header: 'Emergency Contact Address', key: 'emergencyAddress', width: 30 },
+  { header: 'Procedure of Interest', key: 'procedure', width: 26 },
+  { header: 'Surgeon', key: 'surgeon', width: 18 },
 ];
 
 // Tiny write queue so two near-simultaneous submissions can't corrupt the file.
@@ -98,22 +107,14 @@ app.use(express.static(path.join(__dirname, 'public')));
 app.post('/submit', (req, res) => {
   const body = req.body || {};
 
-  if (!sanitize(body.fullName) || !sanitize(body.phone)) {
-    return res.status(400).json({ ok: false, error: 'Full name and phone number are required.' });
+  const REQUIRED = { fullName: 'full name', dob: 'date of birth', sex: 'sex', phone: 'phone number' };
+  const missing = Object.keys(REQUIRED).filter((k) => !sanitize(body[k]));
+  if (missing.length) {
+    return res.status(400).json({ ok: false, error: `Please add your ${missing.map((k) => REQUIRED[k]).join(', ')}.` });
   }
 
-  const row = {
-    submittedAt: new Date().toISOString().replace('T', ' ').slice(0, 16),
-    fullName: sanitize(body.fullName),
-    sex: sanitize(body.sex),
-    age: sanitize(body.age),
-    weight: sanitize(body.weight),
-    address: sanitize(body.address),
-    phone: sanitize(body.phone),
-    email: sanitize(body.email),
-    procedure: sanitize(body.procedure),
-    timeline: sanitize(body.timeline),
-  };
+  const row = { submittedAt: new Date().toISOString().replace('T', ' ').slice(0, 16) };
+  for (const c of COLUMNS) if (c.key !== 'submittedAt') row[c.key] = sanitize(body[c.key]);
 
   queueWrite(async () => {
     const { workbook, sheet } = await getOrCreateWorkbook();
