@@ -662,18 +662,30 @@
     formError.style.display = 'none';
     submitBtn.disabled = true;
 
-    // Simulated network delay — this preview has no live server behind it.
-    setTimeout(() => {
-      submitBtn.classList.add('success');
-      setTimeout(() => {
-        formView.classList.add('leaving');
+    // Send the entry to the server, which adds it as a new row in the one shared workbook.
+    fetch('/submit', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(data),
+    })
+      .then((res) => res.json().catch(() => ({})).then((json) => ({ res, json })))
+      .then(({ res, json }) => {
+        if (!res.ok || !json.ok) throw new Error(json.error || 'Could not save your form. Please try again.');
+        submitBtn.classList.add('success');
         setTimeout(() => {
-          formView.style.display = 'none';
-          confirmationView.classList.add('entering');
-          window.scrollTo(0, 0);
-        }, 320);
-      }, 500);
-    }, 550);
+          formView.classList.add('leaving');
+          setTimeout(() => {
+            formView.style.display = 'none';
+            confirmationView.classList.add('entering');
+            window.scrollTo(0, 0);
+          }, 320);
+        }, 500);
+      })
+      .catch((err) => {
+        submitBtn.disabled = false;
+        formError.textContent = err.message || 'Could not save your form. Please check your connection and try again.';
+        formError.style.display = 'inline';
+      });
   });
 
   // scroll-spy for the chart tabs, with a sliding indicator bar
