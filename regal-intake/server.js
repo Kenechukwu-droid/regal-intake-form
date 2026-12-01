@@ -2,15 +2,54 @@ const path = require('path');
 const fs = require('fs');
 const express = require('express');
 const ExcelJS = require('exceljs');
+const nodemailer = require('nodemailer');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
 const ADMIN_KEY = process.env.ADMIN_KEY || 'change-me';
 
-const DATA_DIR = path.join(__dirname, 'data');
+// DATA_DIR can point at a persistent disk on your host so the master workbook survives restarts/redeploys.
+const DATA_DIR = process.env.DATA_DIR || path.join(__dirname, 'data');
 const WORKBOOK_PATH = path.join(DATA_DIR, 'patient-intake.xlsx');
 
 if (!fs.existsSync(DATA_DIR)) fs.mkdirSync(DATA_DIR, { recursive: true });
+
+// --- Email alerts -------------------------------------------------------
+// Each new submission sends ONE email with the full master workbook attached
+// (every patient so far, one row each) — not a separate one-entry spreadsheet.
+const MAIL_TO = process.env.MAIL_TO || 'clientcare@regalplasticsurgerycentre.com';
+const MAIL_FROM = process.env.MAIL_FROM || process.env.SMTP_USER;
+const mailer = process.env.SMTP_HOST
+  ? nodemailer.createTransport({
+      host: process.env.SMTP_HOST,
+      port: Number(process.env.SMTP_PORT || 465),
+      secure: String(process.env.SMTP_SECURE || (Number(process.env.SMTP_PORT || 465) === 465)) === 'true',
+      auth: process.env.SMTP_USER ? { user: process.env.SMTP_USER, pass: process.env.SMTP_PASS } : undefined,
+    })
+  : null;
+if (!mailer) console.warn('SMTP_HOST not set — submissions will be saved but no email alerts will be sent.');
+
+function escapeHtml(v) {
+  return String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+
+async function sendSubmissionEmail(row, totalEntries) {
+  if (!mailer) return;
+  const lines = COLUMNS.map((c) => [c.header, row[c.key]]);
+  await mailer.sendMail({
+    from: MAIL_FROM,
+    to: MAIL_TO,
+    subject: `New consultation intake: ${row.fullName}`,
+    text:
+      lines.map(([h, v]) => `${h}: ${v || '-'}`).join('\n') +
+      `\n\nThe attached spreadsheet is the master list with all ${totalEntries} submission(s) so far, newest at the bottom.`,
+    html:
+      `<p>A new patient intake form was submitted:</p><table cellpadding="6" style="border-collapse:collapse;font-family:Arial,sans-serif;font-size:14px">` +
+      lines.map(([h, v]) => `<tr><td style="border:1px solid #ddd;background:#f5f2ec"><b>${escapeHtml(h)}</b></td><td style="border:1px solid #ddd">${escapeHtml(v || '-')}</td></tr>`).join('') +
+      `</table><p>The attached spreadsheet is the <b>master list</b> with all ${totalEntries} submission(s) so far, newest at the bottom. You only need the latest attachment.</p>`,
+    attachments: [{ filename: 'regal-patient-intake.xlsx', path: WORKBOOK_PATH }],
+  });
+}
 
 // Column order = the single source of truth for the sheet shape.
 const COLUMNS = [
@@ -80,6 +119,14 @@ app.post('/submit', (req, res) => {
     const { workbook, sheet } = await getOrCreateWorkbook();
     sheet.addRow(row);
     await workbook.xlsx.writeFile(WORKBOOK_PATH);
+    const totalEntries = sheet.rowCount - 1;
+    // Email inside the queue so the attachment is exactly the workbook just saved.
+    // The entry is already saved, so a mail failure is logged but doesn't fail the patient's submission.
+    try {
+      await sendSubmissionEmail(row, totalEntries);
+    } catch (mailErr) {
+      console.error('Submission saved, but the email alert failed:', mailErr);
+    }
   })
     .then(() => res.json({ ok: true }))
     .catch((err) => {

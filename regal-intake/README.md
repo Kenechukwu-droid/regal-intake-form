@@ -1,6 +1,7 @@
 # Regal Patient Intake Form
 
-A patient-facing web form that saves every submission as a row in an Excel workbook you can view or download.
+A patient-facing web form that saves every submission as a new row in ONE master Excel workbook.
+On each submission, clientcare@ gets an email with the patient's details and the full master workbook attached.
 
 ## What's in here
 - `public/index.html` — the form patients see (single page, no build step needed)
@@ -21,6 +22,21 @@ Set it as an environment variable before starting the server:
 ADMIN_KEY=your-real-password npm start
 ```
 (On most hosts you'll set `ADMIN_KEY` in the platform's environment variables panel instead of typing it in a terminal.)
+
+## Email alerts (set these on your host)
+| Variable | Example | Notes |
+|---|---|---|
+| `SMTP_HOST` | `mail.regalplasticsurgerycentre.com` | Your mail provider's SMTP server |
+| `SMTP_PORT` | `465` | 465 (SSL) or 587 |
+| `SMTP_USER` | `clientcare@regalplasticsurgerycentre.com` | Mailbox that sends the alerts |
+| `SMTP_PASS` | *(that mailbox's password)* | |
+| `MAIL_TO` | `clientcare@regalplasticsurgerycentre.com` | Default; comma-separate for more |
+| `MAIL_FROM` | `Regal Intake Form <clientcare@regalplasticsurgerycentre.com>` | Defaults to `SMTP_USER` |
+If the live site already sends email, reuse the same SMTP settings it uses now.
+
+## Keep the master workbook safe
+Some hosts (e.g. Render, Railway) wipe files on every redeploy/restart. Attach a persistent disk and set
+`DATA_DIR` to its path (e.g. `/var/data`), otherwise the master list starts over after a restart.
 
 ## Viewing submissions
 - `http://your-domain/admin?key=your-real-password` — a live table of every submission, newest first
